@@ -10,3 +10,4 @@ Atari ST Software
 * [AtariForge](http://www.atariforge.org/gf/) is a free service to Atari developers 
 * [EmuTOS](https://sourceforge.net/projects/emutos/) is a free operating system for Atari computers, and more
 * [SpareMint](http://sparemint.org/sparemint/) - the FreeMint software archive
+* [XaAES](http://xaaes.atariforge.org/) - graphical user interface for FreeMint
