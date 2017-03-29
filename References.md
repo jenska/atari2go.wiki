@@ -5,6 +5,7 @@ Cool M68K Emulators
 
 Atari ST Emulators
 * [ARAnyM](http://aranym.org/) - Atari Running on Any Machine
+* [PCE](http://www.hampa.ch/pce/index.html) - great multi-cpu/multi-platform emulator in pure C
 
 Atari ST Software
 * [AtariForge](http://www.atariforge.org/gf/) is a free service to Atari developers 
