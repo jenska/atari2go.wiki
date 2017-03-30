@@ -14,7 +14,8 @@ M68K uses 16bits (a Word) to encode the instruction set. The majority of this 16
     | Program Counter with Index        | d8(An,Xn)  | 1 1 1 | 0 1 1 |
     | Immediate                         | #immediate | 1 1 1 | 1 0 0 |
 
-
 ### type EA interface
-
-### type Operand
+all addressing modes implement the EA interface 
+### type Operand struct
+global instances of Operand <code>Byte, Word, Long</code> describe the attributes of the M68K data types (size, alignement, bitmasks...) and are used to parameterize the EA for accessing memory/registers. 
+This avoids to implement triplets of read and write operations for memory/register access for the EA modes.
