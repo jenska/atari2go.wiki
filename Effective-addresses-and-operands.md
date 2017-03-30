@@ -1,6 +1,6 @@
 M68K uses 16bits (a Word) to encode the instruction set. The majority of this 16bit opcodes use the lowest 6bits to encode the addressing mode. The following addressing modes are support by M68K cpu
 
-    | *Addressing Mode*                 | *Format*   | *M*   |  *Xn* | LC WC 
+    | *Addressing Mode*                 | *Format*   | *M*   |  *Xn* | WC  LCycles 
     | Data Register                     | Dn         | 0 0 0 |  reg  |  0  0
     | Address Register                  | An         | 0 0 1 |  reg  |  0  0
     | Indirect Address                  | (An)       | 0 1 0 |  reg  |  4  8
