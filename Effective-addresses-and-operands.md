@@ -16,7 +16,10 @@ M68K uses 16bits (a Word) to encode the instruction set. The majority of this 16
 
 ## ea.go
 ### type EA interface
-all addressing modes implement the EA interface 
+all addressing modes implement the EA interface to <code>compute</code> the effective address.
+<code>compute</code> should only be called once, since some EAs, like (Ax)+, have side effects.
+### type Modifier inrerfaces
+returned by <code>EA.compute()</code> to read/write the computed EA address. The calculated address does not change during the modifiers lifecycle.
 ### type Operand struct
 global instances of Operand <code>Byte, Word, Long</code> describe the attributes of the M68K data types (size, alignement, bitmasks...) and are used to parameterize the EA for accessing memory/registers. 
 This avoids to implement triplets of read and write operations for memory/register access for the EA modes.
