@@ -12,7 +12,7 @@ M68K uses 16bits (a Word) to encode the instruction set. The majority of this 16
     | Absolute Long                     | xxxxxxxx.L | 1 1 1 | 0 0 1 | 12 16
     | Program Counter with Displacement | d16(PC)    | 1 1 1 | 0 1 0 |  8 12
     | Program Counter with Index        | d8(An,Xn)  | 1 1 1 | 0 1 1 | 10 14
-    | Immediate                         | #immediate | 1 1 1 | 1 0 0 |  -  -
+    | Immediate                         | #immediate | 1 1 1 | 1 0 0 |  8 12
 
 ## ea.go
 ### type EA interface
