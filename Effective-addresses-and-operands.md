@@ -23,5 +23,5 @@ returned by <code>EA.compute()</code> to read/write the computed EA address. The
 ### type Operand struct
 global instances of Operand <code>Byte, Word, Long</code> describe the attributes of the M68K data types (size, alignement, bitmasks...) and are used to parameterize the EA for accessing memory/registers. 
 This avoids to implement triplets of read and write operations for memory/register access for the EA modes.
-### var ea[2^6]EA
-array contains predefined and pre-instanciated EA implementations for the addressing modes listed in the above table
+### NewEAVectors -> [3*(1<<7)]EA 
+factory that returns an array with predefined and pre-instanciated EA implementations for the addressing modes listed in the above table. First third contains EAs for Byte operations, second third for Word, and third for Longs.
