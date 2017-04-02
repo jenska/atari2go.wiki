@@ -4,9 +4,8 @@ Welcome to the atari2go wiki!
 
 ### Dependencies
 
-[github.com/golang/glog](https://github.com/golang/glog) Logging Framework
-
-[github.com/stretchr/testify/assert](https://github.com/stretchr/testify/assert) Test Assertions
+* [github.com/golang/glog](https://github.com/golang/glog) Logging Framework
+* [github.com/stretchr/testify/assert](https://github.com/stretchr/testify/assert) Test Assertions
 
 
 ### M68K Emulation
