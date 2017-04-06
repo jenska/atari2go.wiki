@@ -26,3 +26,5 @@ func moveq(cpu *M68k, reg, data int) int {
 }
 </pre>
 
+However an early benchmark on a dual core Intel i7 6600U proved that this simple and elegant approach is surprisingly slow (compared to one of my earlier Java implementations). I measured ~2 emulator MIPS, which is not acceptable.
+Currently I do not have an idea, how to improve this.
