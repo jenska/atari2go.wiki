@@ -5,7 +5,7 @@ First idea was to create an array of length 2^16 and map a pre-defined "first cl
 Instructions implement the simple function
 <code>type Instruction func() int</code>
 This results in a 
-<code>
+<pre>
 func registerMove(cpu *M68k) {
 	// moveq 0x0700
 	for reg := 0; reg < 8; reg++ {
@@ -24,4 +24,4 @@ func moveq(cpu *M68k, reg, data int) int {
 	cpu.SR.C, cpu.SR.V = false, false
 	return 4
 }
-</code>
+</pre>
