@@ -4,16 +4,16 @@ M68000 CPU opcodes are 16bit values (plus 0-8 bytes depending on the effective a
 First idea was to create an array of length 2^16 and map a pre-defined "first class go function" to each opcode. 
 Instructions implement the simple function
 <code>type Instruction func() int</code>
-This results in a setup like the following:
+This results in a setup like in the following example:
 <pre>
 func registerMove(cpu *M68k) {
 	// moveq 0x0700
 	for reg := 0; reg < 8; reg++ {
 		for imm := 0; imm < 256; imm++ {
-			opcode := 0x7000 + (reg << 9) + imm
-			register := reg
+                        // declarations and assignments to local vars
+			register := reg 
 			data := int(int8(imm))
-			addInstruction(cpu, opcode, func() int { return moveq(cpu, register, data) })
+			addInstruction(cpu, 0x7000 + (reg << 9) + imm, func() int { return moveq(cpu, register, data) })
 		}
 	}
 }
@@ -25,3 +25,4 @@ func moveq(cpu *M68k, reg, data int) int {
 	return 4
 }
 </pre>
+
