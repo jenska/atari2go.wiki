@@ -27,4 +27,36 @@ func moveq(cpu *M68k, reg, data int) int {
 </pre>
 
 However an early benchmark on a dual core Intel i7 6600U proved that this simple and elegant approach is surprisingly slow (compared to one of my earlier Java implementations). I measured ~2 emulator MIPS, which is not acceptable.
-Currently I do not have an idea, how to improve this without changing the programming model. Perhaps a later Go release will fix this. So I am not sure how to continue on this issue. Perhaps I will have a closer look on Rust until I wait for Go 1.9
+
+## Second Approach
+
+My assumption was, that local vars like <code>register</code> and <code>data</code in the example above are allocated or copied to the heap. Thats why I tried to avoid to encapsulate the instruction functions into first class functions. Instead I moved parts of the decoder into the instruction function itself. The only parameter of the instruction function type that's left is the reference to the cpu. To avoid to implement 2^16 instructions, I predefined an []Instruction array of 2^10 elements, this means that the 16-bit opcode is right-shifted by 6 and the corresponding element in the array is called. The instruction function can access the opcde by cpu.ir (instruction register) and evaluate values, addressing modes, etc. by itself. 
+
+<pre
+type Instruction func(cpu *M68k) int
+
+func (cpu *M68k) init68000InstructionSet() {
+	cpu.instructions = []Instruction{
+	...
+	moveq, moveq, moveq, moveq, nil, nil, nil, nil, /* 7000 */
+	moveq, moveq, moveq, moveq, nil, nil, nil, nil, /* 7200 */
+	moveq, moveq, moveq, moveq, nil, nil, nil, nil, /* 7400 */
+	moveq, moveq, moveq, moveq, nil, nil, nil, nil, /* 7600 */
+	moveq, moveq, moveq, moveq, nil, nil, nil, nil, /* 7800 */
+	moveq, moveq, moveq, moveq, nil, nil, nil, nil, /* 7A00 */
+	moveq, moveq, moveq, moveq, nil, nil, nil, nil, /* 7C00 */
+	moveq, moveq, moveq, moveq, nil, nil, nil, nil, /* 7E00 */
+	...}
+	
+func moveq(cpu *M68k) int {
+	opcode := cpu.ir
+	reg := (opcode >> 9) & 0x7
+	data := int(int8(opcode & 0xff))
+	cpu.D[reg] = uint32(data)
+	cpu.SR.N, cpu.SR.Z = data < 0, data == 0
+	cpu.SR.C, cpu.SR.V = false, false
+	return 4
+}
+</pre>
+
+However --- performance is still bad.
