@@ -59,4 +59,4 @@ func moveq(cpu *M68k) int {
 }
 </pre>
 
-However --- performance is still bad.
+However --- performance did not change.
