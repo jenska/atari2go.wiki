@@ -7,5 +7,3 @@ The memory map has to be split into parts due to its sheer size.
 * [[DMA & SCSI]]
 * [[YM, DSP & DMA Sound]]
 * [[MFP, RTC & anything else]]
-
-[[Category: Memory Address]]
