@@ -2,12 +2,6 @@ Welcome to the atari2go wiki!
 
 ## Implementation Details
 
-### Dependencies
-
-* [github.com/golang/glog](https://github.com/golang/glog) Logging Framework
-* [github.com/stretchr/testify/assert](https://github.com/stretchr/testify/assert) Test Assertions
-
-
 ### M68K Emulation
 Design Patterns
 * [[Effective addresses and operands]]
@@ -19,3 +13,8 @@ Documentation
 * Atari ST [[Memory Map]]
 * [M68K Assembly](https://github.com/jenska/atari2go/blob/master/doc/68kguide.txt)
 * Web [[References]]
+
+
+### Dependencies
+* [github.com/golang/glog](https://github.com/golang/glog) Logging Framework
+* [github.com/stretchr/testify/assert](https://github.com/stretchr/testify/assert) Test Assertions
