@@ -14,7 +14,8 @@ func registerMove(cpu *M68k) {
                         // declarations and assignments to local vars
 			register := reg 
 			data := int(int8(imm))
-			addInstruction(cpu, 0x7000 + (reg << 9) + imm, func() int { return moveq(cpu, register, data) })
+			addInstruction(cpu, 0x7000 + (reg << 9) + imm, 
+                          func() int { return moveq(cpu, register, data) })
 		}
 	}
 }
