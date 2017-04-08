@@ -61,4 +61,33 @@ func moveq(cpu *M68k) int {
 }
 </pre>
 
-However --- performance did not change.
+## Final Approach
+
+While I tried to implement a struct type per CPU instruction that hold pre-calculated values and addresses, defined an Instruction interface to implement per instruction and stored this in an [2^16]Instruction array, I found that all the aproaches are nearly of identical performance. I did some more precise benchmarks (not using the testing.B functions) and got around 26x speed of an 68000 CPU running on 8MHz. 
+I decided to switch coding back to the first approach, because it produces not too much boilerplate code. But this time with maximum pre-calculation of values and addresses. Hopefully the Go compiler will have some more optimizations in future releases beyond 1.8.
+
+<pre>
+func registerMoveInstructions(cpu *M68K) {
+	
+	// moveq
+	for reg := 0; reg < 8; reg++ {
+		for v := -128; v < 128; v++ {
+			opcode := 0x7000 + (reg << 9) + int(uint8(v))
+			value := v
+			target := &cpu.D[reg]
+			n := value < 0
+			z := value == 0
+			cpu.registerInstruction(opcode, func(cpu *M68K) int {
+				return moveq(uint32(value), target, &cpu.SR, n, z)
+			})
+		}
+	}
+}
+
+func moveq(value uint32, target *uint32, sr *StatusRegister, n, z bool) int {
+	*target = value
+	sr.N, sr.Z = n, z
+	sr.C, sr.V = false, false
+	return 4
+}
+</pre>
